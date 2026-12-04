@@ -17,10 +17,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Unit tests
-        run: gradle testDebugUnitTest --no-daemon
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Test and build debug APK
+        run: |
+          set -o pipefail
+          gradle testDebugUnitTest assembleDebug --no-daemon --console=plain 2>&1 | tee build.log
+      - name: Report build errors
+        if: failure()
+        run: |
+          msg=$(grep -E "^e: |error:|What went wrong|Could not|FAILED|Exception" -A4 build.log | head -100 | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error::$msg"
       - uses: actions/upload-artifact@v4
         with:
           name: AME-Smart-Livestock-v1.0.0-debug
