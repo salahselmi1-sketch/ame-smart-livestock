@@ -13,12 +13,30 @@ android {
         applicationId = "com.ame.smartlivestock"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
+    }
+
+    signingConfigs {
+        // Fixed development key so each new APK installs over the previous one.
+        // Not for Google Play: create a private release key for that.
+        create("ame") {
+            storeFile = file("ame-dev.keystore")
+            storePassword = "amedev123"
+            keyAlias = "ame"
+            keyPassword = "amedev123"
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("ame")
+        }
         release {
+            signingConfig = signingConfigs.getByName("ame")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

@@ -35,13 +35,13 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
       - name: Rename APK
         if: github.ref == 'refs/heads/main'
-        run: cp app/build/outputs/apk/debug/app-debug.apk AME-Smart-Livestock-v1.0.0.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk AME-Smart-Livestock-v1.0.1.apk
       - name: Publish APK as release
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: AME Smart Livestock V1.0.0
-          body: "نسخة تجريبية (debug) من المرحلة الأولى. نزّل ملف APK وثبّته على هاتف Android 8 أو أحدث."
-          files: AME-Smart-Livestock-v1.0.0.apk
+          tag_name: v1.0.1
+          name: AME Smart Livestock V1.0.1
+          body: "نسخة تجريبية من المرحلة الأولى بتوقيع V1+V2+V3 متوافق مع جميع أدوات التثبيت. نزّل ملف APK وثبّته على هاتف Android 8 أو أحدث."
+          files: AME-Smart-Livestock-v1.0.1.apk
           make_latest: true
